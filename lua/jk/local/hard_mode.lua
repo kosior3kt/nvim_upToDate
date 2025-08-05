@@ -3,7 +3,7 @@ local M = {}
 
 local last_key = ''
 local num_of_repetions = 0
-local enabled = true
+local enabled = false
 
 local function check_repeat(key)
   if not enabled then return false end
@@ -16,7 +16,7 @@ local function check_repeat(key)
     ['u'] = true, ['n'] = true, ['N'] = true, [']'] = true, ['['] = true, ['{'] = true,
 	['}'] = true, ['g'] = true, [';'] = true, ['0'] = true, ['1'] = true,
 	['2'] = true, ['3'] = true, ['4'] = true, ['5'] = true, ['6'] = true,
-	['7'] = true, ['8'] = true, ['9'] = true, ['J'] = true, ['p'] = true, ['P'] = true,
+	['7'] = true, ['8'] = true, ['9'] = true, ['J'] = true, ['p'] = true, ['P'] = true, [':'] = true,
  }
 
   if allowed_keys[key] then
