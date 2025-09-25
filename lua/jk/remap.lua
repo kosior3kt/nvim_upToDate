@@ -1,10 +1,11 @@
 vim.g.mapleader = " "
---vim.keymap.set("n", "<leader>fv", vim.cmd.Ex, {desc = "open project tree"})
-vim.keymap.set("n", "<leader>fv", ":Oil<CR>", {desc = "open project tree in Oil"})
+vim.keymap.set("n", "<leader>fv", vim.cmd.Ex, {desc = "open project tree"})
+vim.keymap.set("n", "<leader>fo", ":Oil<CR>", {desc = "open project tree in Oil"})
 
 vim.keymap.set("n", "<leader>bn", ":bn<CR>", {desc = "next buffer"})
 vim.keymap.set("n", "<leader>bp", ":bp<CR>", {desc = "previous buffer"})
 vim.keymap.set("n", "<leader>bd", ":bd<CR>", {desc = "close buffer"})
+vim.keymap.set("n", "<C-c>",	  ":bd<CR>", {desc = "close buffer"})
 
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
@@ -13,7 +14,6 @@ vim.keymap.set("n", "<C-k>", "<cmd>cprev<CR>zz", {desc = "Go to the previoud err
 vim.keymap.set("n", "<C-j>", "<cmd>cnext<CR>zz", {desc = "Go to the next error"})
 vim.keymap.set("n", "<leader>k", "<cmd>lprev<CR>zz", {desc = "Go to next item from location list"})
 vim.keymap.set("n", "<leader>j", "<cmd>lnext<CR>zz", {desc = "Go to previous item from location list"})
-
 
 vim.keymap.set("n", "g:", ":<C-f>", {desc = "Open command menu"})
 
@@ -309,3 +309,14 @@ vim.keymap.set('n', 'zM', function() require('ufo').closeAllFolds() end, { desc 
 vim.keymap.set('n', 'zm', function() require('ufo').closeFoldsWith() end, { desc = 'Close folds recursively' }) -- This is the recursive closer
 vim.keymap.set('n', 'zr', function() require('ufo').openFoldsExceptKinds() end, { desc = 'Open folds incrementally' })
 vim.keymap.set('n', 'zp', function() require('ufo').peekFoldedLinesUnderCursor() end, { desc = 'Peek fold' })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "qf",
+  callback = function()
+    vim.keymap.set("n", "<C-s>", "<C-w><Enter><C-w>L", {
+      buffer = true,
+      noremap = true
+    })
+  end
+})
+
