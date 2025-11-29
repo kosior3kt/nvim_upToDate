@@ -37,7 +37,7 @@ vim.wo.wrap = false
 vim.opt.cursorline = true
 vim.opt.cursorcolumn = true
 
-vim.opt.conceallevel = 1
+vim.opt.conceallevel = 0
 
 -- some deranged shit to make this shit usable
 

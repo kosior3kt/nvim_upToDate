@@ -23,8 +23,11 @@ vim.keymap.set("n", "<leader>wk", "<C-w>k", {desc = "Go to the window down"})
 vim.keymap.set("n", "<leader>wl", "<C-w>l", {desc = "Go to the window right"})
 vim.keymap.set("n", "<leader>ws", "<C-w>s", {desc = "Open vertical window"})
 vim.keymap.set("n", "<leader>wv", "<C-w>v", {desc = "Open horizontal window"})
-vim.keymap.set("n", "<leader>ww", "<C-w>c", {desc = "Close window"})
+vim.keymap.set("n", "<leader>wc", "<C-w>c", {desc = "Close window"})
+vim.keymap.set("n", "<leader>ww", "<C-w>w", {desc = "Change cycle open windows"})
 vim.keymap.set("n", "<leader>wT", "<C-w>T", {desc = "Break window into separate tab"})
+vim.keymap.set("n", "<leader>wz", ":tabnew %<CR>", {desc = "Zoom current tab"})
+vim.keymap.set("n", "<C-w>z", ":tabnew %<CR>", {desc = "Zoom current tab"})
 
 vim.keymap.set("n", "<leader>i", "`^", {desc = "Go to last insert"})
 vim.keymap.set("v", "<leader>i", "`^", {desc = "Go to last insert"})
@@ -120,20 +123,50 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- this is for highlighting the whitespaces at the end of the line
 vim.cmd[[hi EoLSpace ctermbg=238 guibg=#696969]]
-vim.cmd[[match EoLSpace /\s\+$/]]
-trailing_is_set = true
+-- vim.cmd[[match EoLSpace /\s\+$/]]
+local space_hi_id = 0
+space_hi_id = vim.fn.matchadd("EoLSpace", "\\s\\+$");
+local trailing_is_set = true
 vim.keymap.set("n", "<leader>sw", function()
 	if trailing_is_set == false then
-		vim.cmd[[match EoLSpace /\s\+$/]]
+		-- vim.cmd[[match EoLSpace /\s\+$/]]
+		space_hi_id = vim.fn.matchadd("EoLSpace", "\\s\\+$");
 		trailing_is_set = true;
 		print("trailing space detection is ON")
 	else
-		vim.cmd[[match EoLSpace /vbnluiawebg\s\+poiugawgoaw/]]
+		-- vim.cmd[[match EoLSpace /vbnluiawebg\s\+poiugawgoaw/]]
+		vim.fn.matchdelete(space_hi_id);
+		space_hi_id = 0;
 		trailing_is_set = false;
 		print("trailing space detection is OFF")
 	end
 end, {desc = "toggles visibility of trailing whitespaces"}
 )
+
+
+-- this is for highlighting the random keyword
+vim.cmd[[hi KM_group ctermbg=238 guibg=#690000]]
+vim.cmd[[hi KML_group ctermbg=238 guibg=#006900]]
+local trailing_is_set_for_km = false
+local km_hi_id, kml_hi_id
+vim.keymap.set("n", "<leader>sj", function()
+	if trailing_is_set_for_km == false then
+		km_hi_id = vim.fn.matchadd("KM_group", "KM\\%(L\\)\\@!");
+		kml_hi_id = vim.fn.matchadd("KML_group", "KML");
+		trailing_is_set_for_km = true;
+		print("KM/KML detection is ON")
+	else
+		vim.fn.matchdelete(km_hi_id);
+		vim.fn.matchdelete(kml_hi_id);
+		km_hi_id = 0;
+		kml_hi_id = 0;
+		trailing_is_set_for_km = false;
+		print("KM/KML detection is OFF")
+	end
+end, {desc = "toggles visibility of KM/KML"}
+)
+
+
 
 -- --- folding in c
 -- function _G.c_style_fold(lnum)
@@ -304,3 +337,13 @@ vim.keymap.set('n', 'zM', function() require('ufo').closeAllFolds() end, { desc 
 vim.keymap.set('n', 'zm', function() require('ufo').closeFoldsWith() end, { desc = 'Close folds recursively' }) -- This is the recursive closer
 vim.keymap.set('n', 'zr', function() require('ufo').openFoldsExceptKinds() end, { desc = 'Open folds incrementally' })
 vim.keymap.set('n', 'zp', function() require('ufo').peekFoldedLinesUnderCursor() end, { desc = 'Peek fold' })
+
+
+vim.keymap.set("n", "<C-h>", function() require('jk.local.quick_mark').toggle_mark() end, { desc = "Toggle quick mark" })
+vim.keymap.set("n", "]m", function() require('jk.local.quick_mark').next_mark() end, { desc = "Next quick mark" })
+vim.keymap.set("n", "[m", function() require('jk.local.quick_mark').prev_mark() end, { desc = "Prev quick mark" })
+
+
+vim.keymap.set("n", "<C-f>", "q:", { desc = "temp" })
+vim.keymap.set("n", "<C-_>", "q/", { desc = "temp" })
+
